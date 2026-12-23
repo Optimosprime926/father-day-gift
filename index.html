@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برای بهترین بابای دنیا ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Tahoma, sans-serif;
+    color: white;
+    background: linear-gradient(135deg,#141e30,#6a3093,#c33764);
+    background-size: 300% 300%;
+    animation: gradient 9s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+}
+
+.card {
+    width: 90%;
+    max-width: 500px;
+    padding: 30px 20px;
+    background: #ffffff20;
+    border: 1px solid #ffffff55;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px #0005;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 29px;
+    line-height: 1.8;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {transform: scale(1.06)}
+}
+
+p {
+    font-size: 19px;
+    line-height: 2;
+}
+
+button {
+    border: none;
+    padding: 14px 24px;
+    margin: 8px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    background: white;
+    color: #a02b73;
+    font-weight: bold;
+}
+
+#message {
+    display: none;
+    animation: appear 1.5s;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(25px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    animation: fly 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <div style="font-size:45px">❤️ 🎁 ❤️</div>
+
+    <h1>برای بهترین بابای دنیا</h1>
+    <p>یک سورپرایز کوچک برای تو دارم...</p>
+
+    <div id="count" style="font-size:35px"></div>
+
+    <button id="openBtn" onclick="openGift()">
+        باز کردن هدیه ❤️
+    </button>
+
+    <div id="message">
+        <h2>پدر عزیزم، روزت مبارک! ❤️</h2>
+        <p>
+        بابا جان،<br>
+        ممنونم که همیشه پشتم بودی.<br>
+        تو یکی از بزرگ‌ترین نعمت‌های زندگی منی.<br>
+        امیدوارم همیشه سالم، شاد و خندان باشی.
+        </p>
+        <h2>خیلی دوستت دارم بابا ❤️</h2>
+    </div>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+        🎵 پخش موسیقی
+    </button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+let opened = false;
+
+function openGift() {
+    if (opened) return;
+    opened = true;
+
+    let number = 3;
+    let count = document.getElementById("count");
+
+    document.getElementById("openBtn").style.display = "none";
+    count.innerText = number;
+
+    let timer = setInterval(function() {
+        number--;
+
+        if (number > 0) {
+            count.innerText = number;
+        } else {
+            clearInterval(timer);
+            count.innerText = "❤️";
+            document.getElementById("message").style.display = "block";
+            hearts();
+        }
+    }, 1000);
+}
+
+function hearts() {
+    setInterval(function() {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = "25px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 350);
+}
+
+function toggleMusic() {
+    let music = document.getElementById("music");
+    let btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+        music.play();
+        btn.innerText = "⏸ توقف موسیقی";
+    } else {
+        music.pause();
+        btn.innerText = "🎵 پخش موسیقی";
+    }
+}
+</script>
+</body>
+</html>
